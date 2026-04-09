@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────
+# README / Instruções de uso
+# ─────────────────────────────────────────────
+r"""
+════════════════════════════════════════════════════
+  INSTALAÇÃO
+════════════════════════════════════════════════════
+pip install selenium webdriver-manager
+
+Requer Google Chrome instalado na máquina.
+
+════════════════════════════════════════════════════
+  ARQUIVO config.ini  (crie na mesma pasta)
+════════════════════════════════════════════════════
+[auth]
+username = seu@email.com
+password = sua_senha
+
+[smtp]
+host     = smtp.gmail.com
+port     = 587
+user     = seu@gmail.com
+password = app_password_aqui
+from     = seu@gmail.com
+to       = destinatario@empresa.com, outro@empresa.com
+
+[browser]
+headless      = true
+page_timeout  = 30
+implicit_wait = 10
+
+════════════════════════════════════════════════════
+  AGENDAMENTO
+════════════════════════════════════════════════════
+Linux / macOS (cron) -- executa todo dia as 08:00:
+  0 8 * * * /usr/bin/python3 /caminho/checker_dfe.py
+
+Windows (Task Scheduler):
+  Acao: python C:\caminho\checker_dfe.py
+  Disparador: Diariamente as 08:00
+
+════════════════════════════════════════════════════
+  ESTRUTURA DE ARQUIVOS
+════════════════════════════════════════════════════
+checker_dfe.py   <- este script
+config.ini       <- credenciais (nao versionar no git!)
+versao.txt       <- versao salva (criado automaticamente)
+checker_dfe.log  <- log de execucoes
+"""
